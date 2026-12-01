@@ -25,10 +25,10 @@ Build the app in small local slices. Each phase should leave a runnable app that
 
 ## 4. Quiz domain and grading rules
 
-- Implement pure functions to build a 10-question session, generate four distinct choices, select weak and new items, normalize typed answers, and grade them.
-- Keep question generation deterministic when given a seeded random source so edge cases are reproducible in tests.
-- Separate answer normalization from the content's curated accepted-answer list; never use broad fuzzy matching as a substitute for curation.
-- Test realistic answers and boundaries: case, whitespace, Unicode accents, harmless outer/final punctuation, internal apostrophes and hyphens, curated alternatives, missing accents, wrong forms, and ambiguous prompts.
+- [x] Implement pure functions to build a 10-question session, generate up to four distinct choices, select weak and new items, normalize typed answers, and grade them.
+- [x] Keep question generation deterministic when given a seeded random source so edge cases are reproducible in tests.
+- [x] Separate answer normalization from the content's curated accepted-answer list; never use broad fuzzy matching as a substitute for curation.
+- [x] Test realistic answers and boundaries: case, whitespace, Unicode accents, harmless outer/final punctuation, internal apostrophes and hyphens, curated alternatives, missing accents, wrong forms, and ambiguous prompts.
 - **Try it:** run a local quiz in both directions and inspect each prompt, choices, and grade before polishing the UI.
 
 ## 5. Mastery and local persistence
