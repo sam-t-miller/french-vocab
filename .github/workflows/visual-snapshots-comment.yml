@@ -1,0 +1,37 @@
+name: Comment with mobile snapshot
+
+on:
+  workflow_run:
+    workflows: [Visual snapshots]
+    types: [completed]
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download mobile screenshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: gh run download "$RUN_ID" --name visual-snapshot-mobile --dir visual-snapshots
+      - name: Add or update the mobile screenshot comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          COMMENT_BODY: |
+            ### Mobile preview
+
+            <!-- mobile-visual-snapshot -->
+            Updated from the latest successful snapshot run.
+        run: |
+          gh pr comment "$PR_NUMBER" \
+            --edit-last --create-if-none \
+            --body "$COMMENT_BODY" \
+            --attach "visual-snapshots/homepage-mobile.png#Mobile homepage preview"
