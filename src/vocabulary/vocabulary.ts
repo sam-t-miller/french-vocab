@@ -31,6 +31,9 @@ export function validateVocabulary(input: unknown): Result<readonly VocabularyLe
     if (!isNonEmptyString(value.id) || !isNonEmptyString(value.lemma)) {
       return invalid('Each entry needs a non-empty id and lemma', index);
     }
+    if (typeof value.frequencyRank !== 'number' || !Number.isInteger(value.frequencyRank) || value.frequencyRank < 1) {
+      return invalid('Each entry needs a positive integer frequency rank', index);
+    }
     if (!partsOfSpeech.has(String(value.partOfSpeech))) {
       return invalid('Entry has an unsupported part of speech', index);
     }
