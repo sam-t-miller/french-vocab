@@ -43,6 +43,8 @@ export interface VocabularyLemma {
   /** Stable key derived from lemma and part of speech; same spellings may coexist. */
   readonly id: string;
   readonly lemma: string;
+  /** One-based rank in the selected French film-dialogue frequency list. */
+  readonly frequencyRank: number;
   readonly partOfSpeech: PartOfSpeech;
   readonly gender?: GrammaticalGender;
   readonly article?: string;

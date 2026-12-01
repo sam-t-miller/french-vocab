@@ -8,6 +8,7 @@ export const sampleVocabulary: readonly VocabularyLemma[] = [
   {
     id: 'être:verb',
     lemma: 'être',
+    frequencyRank: 12,
     partOfSpeech: 'verb',
     glosses: [{ text: 'to be' }],
     writingPrompts: [{ english: 'to be', acceptedAnswers: [{ text: 'être' }] }],
@@ -34,6 +35,7 @@ export const sampleVocabulary: readonly VocabularyLemma[] = [
   {
     id: 'livre:noun',
     lemma: 'livre',
+    frequencyRank: 190,
     partOfSpeech: 'noun',
     gender: 'masculine',
     article: 'le',
@@ -54,6 +56,7 @@ export const sampleVocabulary: readonly VocabularyLemma[] = [
   {
     id: 'livrer:verb',
     lemma: 'livrer',
+    frequencyRank: 340,
     partOfSpeech: 'verb',
     glosses: [{ text: 'to deliver' }],
     writingPrompts: [{ english: 'to deliver', acceptedAnswers: [{ text: 'livrer' }] }],
@@ -68,6 +71,7 @@ export const sampleVocabulary: readonly VocabularyLemma[] = [
   {
     id: 'beau:adjective',
     lemma: 'beau',
+    frequencyRank: 670,
     partOfSpeech: 'adjective',
     glosses: [{ text: 'beautiful', senseCue: 'masculine singular' }],
     writingPrompts: [{ english: 'beautiful (masculine singular)', acceptedAnswers: [{ text: 'beau' }] }],
@@ -94,6 +98,7 @@ export const sampleVocabulary: readonly VocabularyLemma[] = [
   {
     id: 'et:conjunction',
     lemma: 'et',
+    frequencyRank: 980,
     partOfSpeech: 'conjunction',
     glosses: [{ text: 'and' }],
     writingPrompts: [{ english: 'and', acceptedAnswers: [{ text: 'et' }] }],

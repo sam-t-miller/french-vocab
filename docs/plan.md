@@ -43,7 +43,7 @@ The detailed incremental sequence and coding conventions are in the [implementat
 
 ## Core learning loop
 
-- [ ] Build a phone-first side-by-side vocabulary list with tier selection and translation reveal.
+- [x] Build a phone-first side-by-side vocabulary list with tier selection and visible translations.
 - [ ] Implement reading and writing quiz modes.
 - [ ] Track per-form attempts and mastery, summarize at the lemma level, and allow quizzes that blend frequently missed and new items.
 - [ ] Persist progress locally and handle unavailable or invalid stored data through `Result` values.
