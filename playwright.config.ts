@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './visual-tests',
@@ -9,13 +9,8 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4173/french/',
     browserName: 'chromium',
     headless: true,
+    viewport: { width: 390, height: 844 },
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
-    },
-  ],
   webServer: {
     command: 'pnpm preview --host 127.0.0.1',
     url: 'http://127.0.0.1:4173/french/',

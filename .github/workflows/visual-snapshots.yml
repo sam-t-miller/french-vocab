@@ -34,12 +34,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: visual-snapshots
+          name: visual-snapshot-mobile
           path: visual-snapshots/
           if-no-files-found: warn
           retention-days: 14
-      - name: Add snapshot link to workflow summary
-        if: always() && steps.upload-snapshots.outputs.artifact-url != ''
-        env:
-          ARTIFACT_URL: ${{ steps.upload-snapshots.outputs.artifact-url }}
-        run: echo "[Download visual snapshots]($ARTIFACT_URL)" >> "$GITHUB_STEP_SUMMARY"
