@@ -17,7 +17,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm preview -- --host 127.0.0.1',
+    command: 'pnpm preview --host 127.0.0.1',
     url: 'http://127.0.0.1:4173/french/',
     reuseExistingServer: !process.env.CI,
   },
