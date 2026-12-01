@@ -8,7 +8,7 @@ describe('vocabulary model', () => {
   });
 
   it('rejects malformed entries with a useful typed error', () => {
-    const result = validateVocabulary([{ id: 'chat:noun', lemma: 'chat', partOfSpeech: 'noun' }]);
+    const result = validateVocabulary([{ id: 'chat:noun', lemma: 'chat', frequencyRank: 1, partOfSpeech: 'noun' }]);
 
     expect(result.isErr()).toBe(true);
     if (result.isErr()) {
@@ -20,12 +20,21 @@ describe('vocabulary model', () => {
 
   it('requires nouns to include gender and an article', () => {
     const result = validateVocabulary([{
-      id: 'chat:noun', lemma: 'chat', partOfSpeech: 'noun',
+      id: 'chat:noun', lemma: 'chat', frequencyRank: 1, partOfSpeech: 'noun',
       glosses: [{ text: 'cat' }], writingPrompts: [], forms: [], sources: [],
     }]);
 
     expect(result.isErr()).toBe(true);
     if (result.isErr()) expect(result.error.message).toBe('Nouns need a gender and article');
+  });
+
+  it('requires a positive integer frequency rank', () => {
+    for (const frequencyRank of [0, 1.5]) {
+      const result = validateVocabulary([{ ...sampleVocabulary[0], frequencyRank }]);
+
+      expect(result.isErr()).toBe(true);
+      if (result.isErr()) expect(result.error.message).toBe('Each entry needs a positive integer frequency rank');
+    }
   });
 
   it('keeps same-spelling entries distinct by lemma and part of speech', () => {
