@@ -52,6 +52,32 @@ jobs:
       - name: Run unit tests
         run: pnpm test
 
+  mutation-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run mutation tests
+        run: pnpm test:mutation
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-report
+          path: reports/mutation/
+          if-no-files-found: ignore
+
   production-build:
     runs-on: ubuntu-latest
     steps:
@@ -82,7 +108,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request'
-    needs: [type-check, unit-tests, production-build]
+    needs: [type-check, unit-tests, mutation-tests, production-build]
     runs-on: ubuntu-latest
     permissions:
       pages: write

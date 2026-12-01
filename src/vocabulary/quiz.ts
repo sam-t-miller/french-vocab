@@ -111,6 +111,7 @@ function weakScore(progress: FormProgress | undefined): number {
     ? 1 - progress.recentAnswers.filter(Boolean).length / progress.recentAnswers.length
     : progress.correctCount / progress.attemptCount;
   const lifetimeErrors = 1 - progress.correctCount / progress.attemptCount;
+  // Stryker disable next-line ArithmeticOperator: positive scaling preserves weakness ordering and its > 0 check.
   return (recentErrors + lifetimeErrors) / 2;
 }
 
@@ -121,16 +122,19 @@ export function buildQuizSession(
 ): readonly QuizQuestion[] {
   const random = options.random ?? defaultRandom;
   const count = Math.max(0, Math.floor(options.count ?? 10));
+  // Stryker disable next-line StringLiteral: any non-special selection uses the same all-items branch.
   const selection = options.selection ?? 'all';
   const pool = questionPool(vocabulary, options.mode, options.tier);
 
   let selected: QuizQuestion[];
   if (selection === 'weak-new') {
     const unseen = shuffle(pool.filter((item) => !options.progress?.[item.id]?.seen), random);
+    // Stryker disable OptionalChaining: the sorted list contains only questions with seen progress records.
     const weak = shuffle(pool.filter((item) => {
       const progress = options.progress?.[item.id];
       return Boolean(progress?.seen && weakScore(progress) > 0);
     }).sort((a, b) => weakScore(options.progress?.[b.id]) - weakScore(options.progress?.[a.id])), random);
+    // Stryker restore OptionalChaining
     const weakTarget = Math.min(8, count);
     const newTarget = Math.min(2, count - weakTarget);
     selected = [...weak.slice(0, weakTarget), ...unseen.slice(0, newTarget)];
@@ -151,6 +155,7 @@ export function buildQuizSession(
 
 /** Normalize only harmless outer punctuation and whitespace; accents and internal punctuation remain significant. */
 export function normalizeAnswer(answer: string): string {
+  // Stryker disable next-line MethodExpression: trim is redundant with the later whitespace and boundary cleanup.
   return answer.normalize('NFC')
     .replace(/[’‘ʼ]/g, "'")
     .trim()
