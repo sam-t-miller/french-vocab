@@ -1,0 +1,22 @@
+{
+  "$schema": "https://stryker-mutator.io/schema/stryker.config.json",
+  "packageManager": "pnpm",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vite.config.js"
+  },
+  "mutate": [
+    "src/shared/app-error.ts",
+    "src/vocabulary/quiz.ts",
+    "src/vocabulary/vocabulary.ts"
+  ],
+  "coverageAnalysis": "perTest",
+  "concurrency": 2,
+  "reporters": ["clear-text", "html", "json"],
+  "thresholds": {
+    "high": 100,
+    "low": 100,
+    "break": 100
+  }
+}

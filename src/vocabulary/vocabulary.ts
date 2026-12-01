@@ -31,6 +31,7 @@ export function validateVocabulary(input: unknown): Result<readonly VocabularyLe
     if (!isNonEmptyString(value.id) || !isNonEmptyString(value.lemma)) {
       return invalid('Each entry needs a non-empty id and lemma', index);
     }
+    // Stryker disable next-line ConditionalExpression: Number.isInteger rejects non-number values too.
     if (typeof value.frequencyRank !== 'number' || !Number.isInteger(value.frequencyRank) || value.frequencyRank < 1) {
       return invalid('Each entry needs a positive integer frequency rank', index);
     }
