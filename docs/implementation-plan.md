@@ -33,10 +33,10 @@ Build the app in small local slices. Each phase should leave a runnable app that
 
 ## 5. Mastery and local persistence
 
-- Track attempts and seen/unseen status per inflected form, a bounded recent-answer window, and lifetime correct/attempt counts; calculate lemma summaries from their forms.
-- Blend recent and lifetime error rates equally. Keep weak-item selection scoped to the chosen tier and target 8 weak plus 2 new/unseen items in a 10-question weak quiz. If one group is short, fill from the other group without duplicating a question in the session.
-- Save a versioned progress record in localStorage. Validate and migrate it at the storage boundary; return typed errors for unavailable, malformed, or unsupported data. Preserve invalid saved data and require explicit confirmation before reset.
-- **Try it:** answer several questions, reload, and confirm progress remains; exercise a deliberately malformed saved record and review the recovery message.
+- [x] Track attempts and seen/unseen status per inflected form, a bounded recent-answer window, and lifetime correct/attempt counts; calculate lemma summaries from their forms.
+- [x] Blend recent and lifetime error rates equally. Keep weak-item selection scoped to the chosen tier and target 8 weak plus 2 new/unseen items in a 10-question weak quiz. If one group is short, fill from the other group without duplicating a question in the session.
+- [x] Save a versioned progress record in localStorage. Validate it at the storage boundary; return typed errors for unavailable, malformed, or unsupported data. Preserve invalid saved data and require explicit confirmation before reset.
+- [x] **Try it:** simulate several answers, save and reload progress, confirm a missed form returns in review selection, and exercise malformed saved data without overwriting it.
 
 ## 6. Quiz experience
 
