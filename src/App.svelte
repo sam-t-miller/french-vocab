@@ -89,7 +89,7 @@
   }
 
   function questionCorrection(question: QuizQuestion): string {
-    return isWriting ? question.french : question.readingAnswer;
+    return isWriting ? question.acceptedAnswers[0] ?? question.french : question.readingAnswer;
   }
 </script>
 
