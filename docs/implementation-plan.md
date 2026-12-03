@@ -40,8 +40,8 @@ Build the app in small local slices. Each phase should leave a runnable app that
 
 ## 6. Quiz experience
 
-- Add mode and direction selection, immediate grading, correction after a miss, and move to the next question.
-- Add an end screen with score, missed forms, and a same-tier practice-misses action.
+- [x] Add mode and direction selection, immediate grading, correction after a miss, and move to the next question.
+- [x] Add an end screen with score, missed forms, and a same-tier practice-misses action.
 - **Try it:** complete reading and writing sessions, including at least one accepted alternative and one wrong answer.
 
 ## 7. Expand content and add PWA behavior
