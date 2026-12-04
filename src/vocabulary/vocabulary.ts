@@ -35,7 +35,9 @@ export function validateVocabulary(input: unknown): Result<readonly VocabularyLe
     if (typeof value.frequencyRank !== 'number' || !Number.isInteger(value.frequencyRank) || value.frequencyRank < 1) {
       return invalid('Each entry needs a positive integer frequency rank', index);
     }
-    if (value.sourceRank !== undefined && (!Number.isInteger(value.sourceRank) || value.sourceRank < 1)) {
+    if (value.sourceRank !== undefined && (
+      typeof value.sourceRank !== 'number' || value.sourceRank % 1 !== 0 || value.sourceRank < 1
+    )) {
       return invalid('Source rank must be a positive integer when provided', index);
     }
     if (!partsOfSpeech.has(String(value.partOfSpeech))) {
