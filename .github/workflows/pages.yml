@@ -106,9 +106,69 @@ jobs:
         with:
           path: _site
 
+  ui-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Build site
+        run: pnpm build
+      - name: Run browser tests
+        run: pnpm test:visual
+      - name: Upload browser test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-artifacts
+          path: |
+            visual-snapshots/
+            test-results/visual/
+          if-no-files-found: ignore
+
+  ci-summary:
+    if: always()
+    needs: [type-check, unit-tests, mutation-tests, production-build, ui-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize required job results
+        env:
+          TYPE_CHECK: ${{ needs.type-check.result }}
+          UNIT_TESTS: ${{ needs.unit-tests.result }}
+          MUTATION_TESTS: ${{ needs.mutation-tests.result }}
+          BUILD: ${{ needs.production-build.result }}
+          UI_TESTS: ${{ needs.ui-tests.result }}
+        run: |
+          {
+            echo '## CI job summary'
+            echo
+            echo '| Job | Result |'
+            echo '| --- | --- |'
+            echo "| Type check | ${TYPE_CHECK} |"
+            echo "| Unit tests | ${UNIT_TESTS} |"
+            echo "| Mutation tests | ${MUTATION_TESTS} |"
+            echo "| Production build | ${BUILD} |"
+            echo "| Browser UI tests | ${UI_TESTS} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$TYPE_CHECK" != success || "$UNIT_TESTS" != success || "$MUTATION_TESTS" != success || "$BUILD" != success || "$UI_TESTS" != success ]]; then
+            exit 1
+          fi
+
   deploy:
     if: github.event_name != 'pull_request'
-    needs: [type-check, unit-tests, mutation-tests, production-build]
+    needs: [type-check, unit-tests, mutation-tests, production-build, ui-tests, ci-summary]
     runs-on: ubuntu-latest
     permissions:
       pages: write

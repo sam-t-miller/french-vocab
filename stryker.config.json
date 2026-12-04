@@ -9,6 +9,7 @@
   "mutate": [
     "src/shared/app-error.ts",
     "src/vocabulary/quiz.ts",
+    "src/vocabulary/tiers.ts",
     "src/vocabulary/vocabulary.ts"
   ],
   "coverageAnalysis": "perTest",

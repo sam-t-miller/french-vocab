@@ -3,12 +3,13 @@
   import { buildQuizSession, gradeAnswer, type QuizMode, type QuizQuestion } from './vocabulary/quiz';
   import { loadProgress, resetProgress, saveProgress } from './vocabulary/progress-storage';
   import { top100Vocabulary } from './vocabulary/top100-data';
+  import { availableVocabularyTiers, entriesForTier, vocabularyTiers, type VocabularyTier } from './vocabulary/tiers';
   import { validateVocabulary } from './vocabulary/vocabulary';
 
   const vocabularyResult = validateVocabulary(top100Vocabulary);
-  const tiers = [100, 250, 500, 1000] as const;
+  const availableTiers = availableVocabularyTiers(top100Vocabulary);
   const initialProgress = loadProgress();
-  let selectedTier = $state<(typeof tiers)[number]>(100);
+  let selectedTier = $state<VocabularyTier>(availableTiers[0] ?? 100);
   let mode = $state<QuizMode>('reading');
   let progress = $state(initialProgress.unwrapOr({}));
   let storageIssue = $state(initialProgress.isErr() ? initialProgress.error : null);
@@ -22,13 +23,7 @@
   let sessionStarted = $state(false);
   let sessionFinished = $state(false);
 
-  const entries = $derived(
-    vocabularyResult.isOk()
-      ? vocabularyResult.value
-          .filter((entry) => entry.frequencyRank <= selectedTier)
-          .toSorted((a, b) => a.frequencyRank - b.frequencyRank)
-      : [],
-  );
+  const entries = $derived(vocabularyResult.isOk() ? entriesForTier(vocabularyResult.value, selectedTier) : []);
   const currentQuestion = $derived(session[questionIndex]);
   const isWriting = $derived(mode === 'writing');
 
@@ -111,14 +106,14 @@
         <p class="eyebrow section-kicker">First exposure</p>
         <h2 id="browse-title">Browse words</h2>
       </div>
-      <p class="sample-note">Top 100</p>
+      <p class="sample-note">Top {top100Vocabulary.length} available</p>
     </div>
 
     <div class="tier-picker">
       <p id="tier-label" class="tier-label">Show the top</p>
       <div class="tier-options" role="group" aria-labelledby="tier-label">
-        {#each tiers as tier}
-          <button class:active={selectedTier === tier} type="button" aria-pressed={selectedTier === tier} onclick={() => (selectedTier = tier)}>
+        {#each vocabularyTiers as tier}
+          <button class:active={selectedTier === tier} type="button" aria-pressed={selectedTier === tier} disabled={!availableTiers.includes(tier)} aria-label={`Top ${tier.toLocaleString()} words`} onclick={() => (selectedTier = tier)}>
             {tier.toLocaleString()}
           </button>
         {/each}
@@ -127,7 +122,10 @@
     </div>
 
     {#if vocabularyResult.isOk()}
-      <p class="count" aria-live="polite"><strong>{entries.length}</strong> of {top100Vocabulary.length} entries in this tier</p>
+      <p class="count" aria-live="polite"><strong>{entries.length}</strong> of {top100Vocabulary.length} available entries in this tier</p>
+      {#if availableTiers.length < vocabularyTiers.length}
+        <p class="tier-availability" role="status">Larger tiers unlock when their full vocabulary list is available.</p>
+      {/if}
       <div class="word-list">
         <table aria-label="French and English vocabulary">
           <thead><tr class="list-head"><th scope="col">Français</th><th scope="col">English</th></tr></thead>
