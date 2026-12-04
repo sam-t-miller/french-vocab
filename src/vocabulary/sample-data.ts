@@ -40,7 +40,7 @@ export const sampleVocabulary: readonly VocabularyLemma[] = [
     gender: 'masculine',
     article: 'le',
     glosses: [{ text: 'book' }],
-    writingPrompts: [{ english: 'book', acceptedAnswers: [{ text: 'livre' }] }],
+    writingPrompts: [{ english: 'book', acceptedAnswers: [{ text: 'livre' }, { text: 'bouquin', note: 'colloquial' }] }],
     forms: [
       {
         form: 'livres',

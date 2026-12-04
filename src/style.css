@@ -154,10 +154,91 @@ h2 {
 .sample-caption { margin: 0.35rem 1.25rem 1.1rem; color: #929387; font-size: 0.68rem; line-height: 1.45; }
 .error { margin: 1rem 1.25rem; color: #9f352d; }
 
+.practice {
+  margin-top: 1.4rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 12px 36px rgb(37 47 35 / 4%);
+}
+.practice .section-heading { border-bottom: 1px solid var(--line); }
+.quiz-setup, .quiz-result, .quiz-card { padding: 1.35rem 1.25rem 1.5rem; }
+.mode-picker { display: grid; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0; border: 0; }
+.mode-picker legend { margin-bottom: 0.65rem; color: #5d6559; font-size: 0.78rem; font-weight: 600; }
+.mode-picker label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.65rem;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.mode-picker label.chosen { border-color: #91a58d; background: #f6f8f2; }
+.mode-picker input { accent-color: var(--green); }
+.mode-picker label span { grid-column: 2; margin-top: 0.15rem; color: var(--muted); font-size: 0.72rem; font-weight: 400; }
+.primary-button, .secondary-button {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.primary-button:hover:not(:disabled) { background: #294a33; }
+.primary-button:disabled { cursor: not-allowed; opacity: 0.52; }
+.primary-button:focus-visible, .secondary-button:focus-visible, .text-button:focus-visible, .answer-option:focus-visible { outline: 3px solid #abc5a9; outline-offset: 2px; }
+.secondary-button { border-color: #a96748; background: #fffefa; color: #79442d; }
+.text-button { display: inline-flex; margin-left: 0.7rem; padding: 0.65rem 0.2rem; border: 0; background: transparent; color: var(--green); cursor: pointer; font-size: 0.8rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.text-button:disabled { cursor: not-allowed; opacity: 0.52; }
+.storage-warning { margin: 1rem 1.25rem; padding: 1rem; border: 1px solid #dfbba8; border-radius: 12px; background: #fff8f3; color: #6f4534; font-size: 0.82rem; line-height: 1.5; }
+.storage-warning p { margin: 0 0 0.9rem; }
+.quiz-progress { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.72rem; font-weight: 600; }
+.progress-track { height: 4px; margin: 0.7rem 0 1.65rem; overflow: hidden; border-radius: 999px; background: #e9ece3; }
+.progress-track span { display: block; height: 100%; border-radius: inherit; background: #638266; transition: width 180ms ease; }
+.question-direction { margin: 0 0 0.55rem; color: var(--green); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.question-prompt { min-height: 2.5rem; margin: 0 0 1.3rem; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.65rem, 7vw, 2.15rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.2; overflow-wrap: anywhere; }
+.answer-options { display: grid; gap: 0.55rem; }
+.answer-option { min-height: 3.1rem; padding: 0.75rem 0.85rem; border: 1px solid var(--line); border-radius: 12px; background: #fffefa; color: var(--ink); cursor: pointer; font-size: 0.88rem; line-height: 1.35; text-align: left; }
+.answer-option:hover:not(:disabled) { border-color: #99aa93; background: #f7f9f3; }
+.answer-option:disabled { cursor: default; }
+.answer-option.correct-choice { border-color: #86a58a; background: #eef6ed; color: #31583a; }
+.answer-option.wrong-choice { border-color: #d39b88; background: #fff0e9; color: #8a382a; }
+.answer-form { display: flex; gap: 0.55rem; }
+.answer-input { min-width: 0; flex: 1; min-height: 2.85rem; padding: 0.65rem 0.85rem; border: 1px solid #c9cbbf; border-radius: 10px; background: white; color: var(--ink); font: inherit; font-size: 0.88rem; }
+.answer-input:focus { border-color: var(--green); outline: 3px solid #dce8d7; }
+.answer-input:disabled { background: #f5f5ef; }
+.answer-feedback { display: grid; gap: 0.6rem; margin-top: 1rem; padding: 0.9rem; border-radius: 12px; font-size: 0.84rem; line-height: 1.5; }
+.answer-feedback strong { font-size: 0.9rem; }
+.feedback-correct { background: #f0f6ed; color: #31583a; }
+.feedback-wrong { background: #fff4ee; color: #744536; }
+.answer-feedback .primary-button { justify-self: start; margin-top: 0.15rem; }
+.result-score { margin: 0; color: var(--green); font-family: 'Playfair Display', Georgia, serif; font-size: 3rem; line-height: 1; }
+.result-score span { color: #a3a497; font-size: 1.6rem; }
+.quiz-result h3 { margin: 0.8rem 0 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; font-weight: 500; }
+.result-summary { margin: 0.35rem 0 1rem; color: var(--muted); font-size: 0.82rem; }
+.missed-list { display: grid; gap: 0; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.missed-list li { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.65rem 0; border-top: 1px solid #eeede6; font-size: 0.8rem; }
+.missed-list li span:first-child { font-weight: 600; }
+.missed-list li span:last-child { color: #63695e; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
 @media (min-width: 640px) {
   main { width: min(100% - 3rem, 720px); padding-top: 3.2rem; }
   .page-header { padding-bottom: 3.2rem; }
   .section-heading { padding-inline: 1.65rem; }
+  .quiz-setup, .quiz-result, .quiz-card { padding: 1.55rem 1.65rem 1.7rem; }
   .tier-picker { padding-inline: 1.65rem; }
   .count { padding-inline: 1.65rem; }
   .word-list { padding-inline: 1.65rem; }
@@ -175,4 +256,7 @@ h2 {
   .tier-picker { gap: 0.3rem; }
   .tier-options { gap: 0.1rem; }
   .tier-options button { min-width: 2.4rem; padding-inline: 0.38rem; }
+  .answer-form { flex-direction: column; }
+  .answer-form .primary-button { align-self: flex-start; }
+  .text-button { margin-left: 0.35rem; }
 }
