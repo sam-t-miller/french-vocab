@@ -48,6 +48,13 @@ describe('vocabulary model', () => {
     }
   });
 
+  it('validates the optional published source rank', () => {
+    expect(validateVocabulary([{ ...validEntry, sourceRank: 1009 }]).isOk()).toBe(true);
+    for (const sourceRank of [0, 1.5, Number.NaN, '1009']) {
+      expectInvalid([{ ...validEntry, sourceRank }], 'Source rank must be a positive integer when provided');
+    }
+  });
+
   it('requires a non-empty array of entry objects', () => {
     for (const input of [null, {}, []]) expectInvalid(input, 'Vocabulary data must be a non-empty array');
     for (const input of [[null], ['entry']]) expectInvalid(input, 'Each vocabulary entry must be an object');
@@ -70,6 +77,7 @@ describe('vocabulary model', () => {
       { ...validEntry, frequencyRank: '1' },
       { ...validEntry, frequencyRank: Number.NaN },
       { ...validEntry, frequencyRank: 0 },
+      { ...validEntry, sourceRank: 0 },
       { ...validEntry, partOfSpeech: 'unknown' },
     ];
     const errors = [
@@ -79,13 +87,14 @@ describe('vocabulary model', () => {
       'Each entry needs a positive integer frequency rank', 'Each entry needs a positive integer frequency rank',
       'Each entry needs a positive integer frequency rank',
       'Each entry needs a positive integer frequency rank',
+      'Source rank must be a positive integer when provided',
       'Entry has an unsupported part of speech',
     ];
     invalidEntries.forEach((entry, index) => expectInvalid([entry], errors[index]));
 
     const partsOfSpeech = [
-      'adjective', 'adverb', 'conjunction', 'determiner', 'interjection',
-      'noun', 'preposition', 'pronoun', 'verb',
+      'adjective', 'adverb', 'article', 'conjunction', 'contraction', 'determiner',
+      'interjection', 'numeral', 'noun', 'particle', 'preposition', 'pronoun', 'phrase', 'verb',
     ] as const;
     for (const partOfSpeech of partsOfSpeech) {
       const entry = partOfSpeech === 'noun'

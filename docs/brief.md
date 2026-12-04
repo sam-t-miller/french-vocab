@@ -45,8 +45,8 @@ Build a mobile-first Svelte PWA for learning French vocabulary. Develop on a lap
 
 ## Source research
 
-- **Frequency source selected:** Lexique 4.10's film-dialogue lemma frequencies will define the tiers. The database also provides book-corpus counts and is licensed CC BY-SA 4.0.
-- **English gloss source selected:** use Wiktionary data extracted by Kaikki.org as source material, then curate the concise gloss, precise prompt, and accepted alternatives for the app. Wiktionary-derived data is CC BY-SA 4.0.
+- **Frequency source selected:** the bundled 1,000-word release adapts Noos's French frequency list, which aggregates OpenSubtitles 2018 lemma counts. Its downloadable list and the underlying FrequencyWords data are CC BY-SA 4.0. This replaces the initially planned Lexique 4.10 ranking for the current release.
+- **English gloss source selected:** the bundled meanings adapt Wiktionary data via Kaikki.org and Noos's frequency list. The app's prompts and accepted answers are learner-focused adaptations. The source data is CC BY-SA 4.0.
 - **Inflection sources selected:** use Lexique for observed inflected forms and lemma links, with conjugaison.app's CC0 data to supplement common irregular verb forms.
 - **License decision:** CC BY-SA 4.0 is acceptable for adapted vocabulary data; include attribution and preserve share-alike licensing.
 - **Progress storage selected:** versioned JSON in localStorage; progress stays on this phone in v1.

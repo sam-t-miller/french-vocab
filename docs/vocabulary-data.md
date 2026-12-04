@@ -1,13 +1,12 @@
-# Vocabulary data format and attribution
+# Vocabulary data and attribution
 
-The bundled top 100 is defined in `src/vocabulary/top100-data.ts` as compact tuples of rank, lemma, part of speech, concise English gloss, and optional noun gender/article. The module expands those rows into the shared `VocabularyLemma` format. Each item has a stable `lemma:part-of-speech` ID, frequency rank, gloss, English-to-French prompt, selected inflected forms with grammatical cues, and per-item source records. Runtime validation runs before the UI uses the bundle.
+The app bundles 1,000 ranked entries in `src/vocabulary/top1000-data.ts`. Every row includes a French headword, part of speech, English meaning, an English-to-French prompt, and source attribution. Nouns include a gender and article. The four tier controls select the first 100, 250, 500, or 1,000 entries from this bundle. Common irregular present forms for *être*, *avoir*, *aller*, and *faire* are curated in the same module.
 
-Frequency order follows Mindomax's **Most Common French Words: The Top 100, Ranked**. That list groups OpenSubtitles2018 French word counts by dictionary lemma using Lexique 3.83, and applies some manual corrections. It is a useful learner-sized ranking, but its aggregation differs from the project's original Lexique film-dialogue frequency-only plan; rankings below the first 30 may vary by method. Lexique metadata and inflection/source material are attributed to Lexique 3.83. Meanings are concise adaptations of Wiktionary material distributed through Kaikki.org. Selected common irregular present forms are curated with cues in the bundle.
+Frequency ranks and English meanings are adapted from Noos's [French frequency list](https://noosflashcards.com/resources/frequency-lists/french), built from OpenSubtitles 2018 counts and Wiktionary data. The source download omits entries flagged as vulgar or offensive. To fill the 1,000-word bundle, the next nine eligible rows after published rank 1,000 are included. `frequencyRank` is the dense app order after these omissions; `sourceRank` retains each row's published source rank.
 
 Sources and licenses:
 
-- Mindomax, [Most Common French Words: The Top 100, Ranked](https://www.mindomax.com/common-french-words): derived ranking, based on OpenSubtitles2018/FrequencyWords and Lexique 3.83; source data is identified as CC BY-SA 4.0.
-- New, B. and Pallier, C., [Lexique](https://www.lexique.org/): lexical and inflectional source, CC BY-SA 4.0.
-- [Wiktionary data via Kaikki.org](https://kaikki.org/dictionary/French/): adapted English gloss source, CC BY-SA 4.0.
-
-This adapted vocabulary release is offered under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). The app code and this data have separate licenses; this notice applies to the adapted vocabulary data.
+- Noos, [French frequency list](https://noosflashcards.com/resources/frequency-lists/french): adapted frequency ranks, meanings, part of speech, and noun gender; CC BY-SA 4.0.
+- [FrequencyWords (OpenSubtitles 2018)](https://github.com/hermitdave/FrequencyWords): underlying subtitle frequency data; CC BY-SA 4.0.
+- [Wiktionary data via Kaikki.org](https://kaikki.org/dictionary/French/): adapted English meanings and lexical metadata; CC BY-SA 4.0.
+- This adapted vocabulary data is shared under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).

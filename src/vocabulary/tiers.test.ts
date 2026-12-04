@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { sampleVocabulary } from './sample-data';
 import { availableVocabularyTiers, entriesForTier } from './tiers';
-import { top100Vocabulary } from './top100-data';
+import { top1000Vocabulary } from './top1000-data';
+import { validateVocabulary } from './vocabulary';
 import type { VocabularyLemma } from './types';
 
 function rankedVocabulary(count: number): VocabularyLemma[] {
@@ -15,8 +16,17 @@ function rankedVocabulary(count: number): VocabularyLemma[] {
 
 describe('vocabulary tiers', () => {
   it('only enables tiers fully backed by the bundled data', () => {
-    expect(availableVocabularyTiers(top100Vocabulary)).toEqual([100]);
+    expect(availableVocabularyTiers(top1000Vocabulary)).toEqual([100, 250, 500, 1000]);
     expect(availableVocabularyTiers(rankedVocabulary(500))).toEqual([100, 250, 500]);
+  });
+
+  it('bundles exactly the entries needed by every advertised tier', () => {
+    expect(validateVocabulary(top1000Vocabulary).isOk()).toBe(true);
+    expect(top1000Vocabulary).toHaveLength(1000);
+    for (const tier of [100, 250, 500, 1000] as const) {
+      expect(entriesForTier(top1000Vocabulary, tier)).toHaveLength(tier);
+    }
+    expect(top1000Vocabulary[999].sourceRank).toBe(1009);
   });
 
   it('does not treat a large but out-of-tier list as complete tier coverage', () => {

@@ -2,12 +2,12 @@
   import { recordAnswer } from './vocabulary/mastery';
   import { buildQuizSession, gradeAnswer, type QuizMode, type QuizQuestion } from './vocabulary/quiz';
   import { loadProgress, resetProgress, saveProgress } from './vocabulary/progress-storage';
-  import { top100Vocabulary } from './vocabulary/top100-data';
+  import { top1000Vocabulary } from './vocabulary/top1000-data';
   import { availableVocabularyTiers, entriesForTier, vocabularyTiers, type VocabularyTier } from './vocabulary/tiers';
   import { validateVocabulary } from './vocabulary/vocabulary';
 
-  const vocabularyResult = validateVocabulary(top100Vocabulary);
-  const availableTiers = availableVocabularyTiers(top100Vocabulary);
+  const vocabularyResult = validateVocabulary(top1000Vocabulary);
+  const availableTiers = availableVocabularyTiers(top1000Vocabulary);
   const initialProgress = loadProgress();
   let selectedTier = $state<VocabularyTier>(availableTiers[0] ?? 100);
   let mode = $state<QuizMode>('reading');
@@ -29,7 +29,7 @@
 
   function beginQuiz(selection: 'all' | 'missed' = 'all') {
     if (storageIssue) return;
-    const quiz = buildQuizSession(top100Vocabulary, {
+    const quiz = buildQuizSession(top1000Vocabulary, {
       mode,
       tier: selectedTier,
       count: 10,
@@ -106,7 +106,7 @@
         <p class="eyebrow section-kicker">First exposure</p>
         <h2 id="browse-title">Browse words</h2>
       </div>
-      <p class="sample-note">Top {top100Vocabulary.length} available</p>
+      <p class="sample-note">{top1000Vocabulary.length.toLocaleString()} words</p>
     </div>
 
     <div class="tier-picker">
@@ -122,10 +122,7 @@
     </div>
 
     {#if vocabularyResult.isOk()}
-      <p class="count" aria-live="polite"><strong>{entries.length}</strong> of {top100Vocabulary.length} available entries in this tier</p>
-      {#if availableTiers.length < vocabularyTiers.length}
-        <p class="tier-availability" role="status">Larger tiers unlock when their full vocabulary list is available.</p>
-      {/if}
+      <p class="count" aria-live="polite"><strong>{entries.length}</strong> words in this tier</p>
       <div class="word-list">
         <table aria-label="French and English vocabulary">
           <thead><tr class="list-head"><th scope="col">Français</th><th scope="col">English</th></tr></thead>
@@ -146,7 +143,7 @@
           </tbody>
         </table>
       </div>
-      <p class="sample-caption">Ranked from French film and television dialogue counts. Adapted vocabulary is shared under CC BY-SA 4.0.</p>
+      <p class="sample-caption">Adapted from the <a href="https://noosflashcards.com/resources/frequency-lists/french" target="_blank" rel="noreferrer">Noos French frequency list</a> (OpenSubtitles 2018 / <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noreferrer">FrequencyWords</a>; meanings from <a href="https://kaikki.org/dictionary/French/" target="_blank" rel="noreferrer">Wiktionary via Kaikki</a>). Vocabulary data: CC BY-SA 4.0.</p>
     {:else}
       <p class="error" role="alert">The sample vocabulary could not be validated: {vocabularyResult.error.message}</p>
     {/if}

@@ -46,7 +46,7 @@ Build the app in small local slices. Each phase should leave a runnable app that
 
 ## 7. Expand content and add PWA behavior
 
-- [x] Prepare and ship the sourced, curated top 100 with useful irregular forms and attribution/share-alike notices.
+- [x] Prepare and ship the sourced top 1,000 with useful irregular forms and attribution/share-alike notices.
 - [ ] Expand the usable dataset to 250, 500, and 1,000 lemmas. The larger tier controls stay disabled until each tier is fully populated.
 - [x] Add installable PWA support and offline caching for the app shell and bundled learning data.
 - **Try it:** install/open on a phone, browse and quiz offline, and verify progress persists after closing and reopening.

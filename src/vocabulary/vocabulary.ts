@@ -3,8 +3,8 @@ import { appError, type AppError } from '../shared/app-error';
 import type { VocabularyLemma } from './types';
 
 const partsOfSpeech = new Set([
-  'adjective', 'adverb', 'conjunction', 'determiner', 'interjection',
-  'noun', 'preposition', 'pronoun', 'verb',
+  'adjective', 'adverb', 'article', 'conjunction', 'contraction', 'determiner',
+  'interjection', 'numeral', 'noun', 'particle', 'preposition', 'pronoun', 'phrase', 'verb',
 ]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -34,6 +34,9 @@ export function validateVocabulary(input: unknown): Result<readonly VocabularyLe
     // Stryker disable next-line ConditionalExpression: Number.isInteger rejects non-number values too.
     if (typeof value.frequencyRank !== 'number' || !Number.isInteger(value.frequencyRank) || value.frequencyRank < 1) {
       return invalid('Each entry needs a positive integer frequency rank', index);
+    }
+    if (value.sourceRank !== undefined && (!Number.isInteger(value.sourceRank) || value.sourceRank < 1)) {
+      return invalid('Source rank must be a positive integer when provided', index);
     }
     if (!partsOfSpeech.has(String(value.partOfSpeech))) {
       return invalid('Entry has an unsupported part of speech', index);
