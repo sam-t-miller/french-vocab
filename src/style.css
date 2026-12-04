@@ -120,9 +120,11 @@ h2 {
 }
 .tier-options button:hover { border-color: #cbd4c6; }
 .tier-options button.active { border-color: var(--green); background: var(--green); color: white; }
+.tier-options button:disabled { cursor: not-allowed; opacity: 0.42; }
 .tier-options button:focus-visible { outline: 3px solid #abc5a9; outline-offset: 2px; }
 .count { margin: 0; padding: 0.8rem 1.25rem 0.45rem; color: var(--muted); font-size: 0.72rem; }
 .count strong { color: var(--ink); }
+.tier-availability { margin: 0.4rem 1.25rem 0.7rem; color: var(--muted); font-size: 0.72rem; }
 
 .word-list { padding: 0 1.25rem; }
 .word-list table { width: 100%; border-collapse: collapse; table-layout: fixed; }

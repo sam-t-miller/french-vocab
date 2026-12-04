@@ -46,14 +46,18 @@ Build the app in small local slices. Each phase should leave a runnable app that
 
 ## 7. Expand content and add PWA behavior
 
-- [x] Prepare and ship the sourced, curated top 100 first, then expand the usable dataset to 250, 500, and 1,000 lemmas. Include useful irregular forms and attribution/share-alike notices as each batch is added.
+- [x] Prepare and ship the sourced top 1,000 with useful irregular forms and attribution/share-alike notices.
+- [ ] Expand the usable dataset to 250, 500, and 1,000 lemmas. The larger tier controls stay disabled until each tier is fully populated.
 - [x] Add installable PWA support and offline caching for the app shell and bundled learning data.
 - **Try it:** install/open on a phone, browse and quiz offline, and verify progress persists after closing and reopening.
 
 ## 8. Local quality gate, then hosting
 
-- Pass TypeScript checking, the unit suite, and the production build; complete the phone-sized and offline smoke checks.
-- Host the static build only after this gate, then repeat the core walkthrough on the hosted phone PWA.
+- [x] Pass TypeScript checking, the unit suite (58 tests), and the production build.
+- [x] Smoke-check the production build at a 390×844 phone viewport and reload it offline after the service worker caches the app shell and bundled data.
+- [x] Open the hosted PWA at `https://stmiller.me/french/` and confirm the vocabulary list and quiz setup load.
+- [x] Confirm the GitHub Pages workflow builds pull requests and deploys to the custom domain on `main` after merge.
+- [x] Run browser UI tests for tier controls and include their result in the CI job summary.
 
 ## Test emphasis
 

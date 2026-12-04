@@ -1,12 +1,17 @@
 export type PartOfSpeech =
   | 'adjective'
   | 'adverb'
+  | 'article'
   | 'conjunction'
+  | 'contraction'
   | 'determiner'
   | 'interjection'
+  | 'numeral'
   | 'noun'
+  | 'particle'
   | 'preposition'
   | 'pronoun'
+  | 'phrase'
   | 'verb';
 
 export type GrammaticalGender = 'feminine' | 'masculine';
@@ -43,8 +48,10 @@ export interface VocabularyLemma {
   /** Stable key derived from lemma and part of speech; same spellings may coexist. */
   readonly id: string;
   readonly lemma: string;
-  /** One-based rank in the selected French film-dialogue frequency list. */
+  /** One-based rank in the bundled frequency order. */
   readonly frequencyRank: number;
+  /** Published source rank when the bundled tier order omits flagged entries. */
+  readonly sourceRank?: number;
   readonly partOfSpeech: PartOfSpeech;
   readonly gender?: GrammaticalGender;
   readonly article?: string;

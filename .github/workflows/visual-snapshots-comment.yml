@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   comment:
-    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.name == 'Visual snapshots' && github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.name == 'Visual snapshots' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Download mobile screenshot
@@ -37,7 +37,7 @@ jobs:
             --attach "visual-snapshots/homepage-mobile.png#Mobile homepage preview"
 
   mutation-summary:
-    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.name == 'Deploy to GitHub Pages'
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.name == 'Deploy to GitHub Pages'
     runs-on: ubuntu-latest
     steps:
       - name: Download mutation report
@@ -109,3 +109,25 @@ jobs:
             } else {
               await github.rest.issues.createComment({ owner, repo, issue_number: pullRequest.number, body });
             }
+
+  workflow-summary:
+    if: always()
+    needs: [comment, mutation-summary]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize comment job results
+        env:
+          SCREENSHOT_COMMENT: ${{ needs.comment.result }}
+          MUTATION_COMMENT: ${{ needs.mutation-summary.result }}
+        run: |
+          {
+            echo '## PR feedback workflow summary'
+            echo
+            echo '| Job | Result |'
+            echo '| --- | --- |'
+            echo "| Screenshot comment | ${SCREENSHOT_COMMENT} |"
+            echo "| Mutation summary comment | ${MUTATION_COMMENT} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$SCREENSHOT_COMMENT" == failure || "$SCREENSHOT_COMMENT" == cancelled || "$MUTATION_COMMENT" == failure || "$MUTATION_COMMENT" == cancelled ]]; then
+            exit 1
+          fi

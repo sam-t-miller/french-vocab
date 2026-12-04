@@ -2,13 +2,14 @@
   import { recordAnswer } from './vocabulary/mastery';
   import { buildQuizSession, gradeAnswer, type QuizMode, type QuizQuestion } from './vocabulary/quiz';
   import { loadProgress, resetProgress, saveProgress } from './vocabulary/progress-storage';
-  import { top100Vocabulary } from './vocabulary/top100-data';
+  import { top1000Vocabulary } from './vocabulary/top1000-data';
+  import { availableVocabularyTiers, entriesForTier, vocabularyTiers, type VocabularyTier } from './vocabulary/tiers';
   import { validateVocabulary } from './vocabulary/vocabulary';
 
-  const vocabularyResult = validateVocabulary(top100Vocabulary);
-  const tiers = [100, 250, 500, 1000] as const;
+  const vocabularyResult = validateVocabulary(top1000Vocabulary);
+  const availableTiers = availableVocabularyTiers(top1000Vocabulary);
   const initialProgress = loadProgress();
-  let selectedTier = $state<(typeof tiers)[number]>(100);
+  let selectedTier = $state<VocabularyTier>(availableTiers[0] ?? 100);
   let mode = $state<QuizMode>('reading');
   let progress = $state(initialProgress.unwrapOr({}));
   let storageIssue = $state(initialProgress.isErr() ? initialProgress.error : null);
@@ -22,19 +23,13 @@
   let sessionStarted = $state(false);
   let sessionFinished = $state(false);
 
-  const entries = $derived(
-    vocabularyResult.isOk()
-      ? vocabularyResult.value
-          .filter((entry) => entry.frequencyRank <= selectedTier)
-          .toSorted((a, b) => a.frequencyRank - b.frequencyRank)
-      : [],
-  );
+  const entries = $derived(vocabularyResult.isOk() ? entriesForTier(vocabularyResult.value, selectedTier) : []);
   const currentQuestion = $derived(session[questionIndex]);
   const isWriting = $derived(mode === 'writing');
 
   function beginQuiz(selection: 'all' | 'missed' = 'all') {
     if (storageIssue) return;
-    const quiz = buildQuizSession(top100Vocabulary, {
+    const quiz = buildQuizSession(top1000Vocabulary, {
       mode,
       tier: selectedTier,
       count: 10,
@@ -111,14 +106,14 @@
         <p class="eyebrow section-kicker">First exposure</p>
         <h2 id="browse-title">Browse words</h2>
       </div>
-      <p class="sample-note">Top 100</p>
+      <p class="sample-note">{top1000Vocabulary.length.toLocaleString()} words</p>
     </div>
 
     <div class="tier-picker">
       <p id="tier-label" class="tier-label">Show the top</p>
       <div class="tier-options" role="group" aria-labelledby="tier-label">
-        {#each tiers as tier}
-          <button class:active={selectedTier === tier} type="button" aria-pressed={selectedTier === tier} onclick={() => (selectedTier = tier)}>
+        {#each vocabularyTiers as tier}
+          <button class:active={selectedTier === tier} type="button" aria-pressed={selectedTier === tier} disabled={!availableTiers.includes(tier)} aria-label={`Top ${tier.toLocaleString()} words`} onclick={() => (selectedTier = tier)}>
             {tier.toLocaleString()}
           </button>
         {/each}
@@ -127,7 +122,7 @@
     </div>
 
     {#if vocabularyResult.isOk()}
-      <p class="count" aria-live="polite"><strong>{entries.length}</strong> of {top100Vocabulary.length} entries in this tier</p>
+      <p class="count" aria-live="polite"><strong>{entries.length}</strong> words in this tier</p>
       <div class="word-list">
         <table aria-label="French and English vocabulary">
           <thead><tr class="list-head"><th scope="col">Français</th><th scope="col">English</th></tr></thead>
@@ -148,7 +143,7 @@
           </tbody>
         </table>
       </div>
-      <p class="sample-caption">Ranked from French film and television dialogue counts. Adapted vocabulary is shared under CC BY-SA 4.0.</p>
+      <p class="sample-caption">Adapted from the <a href="https://noosflashcards.com/resources/frequency-lists/french" target="_blank" rel="noreferrer">Noos French frequency list</a> (OpenSubtitles 2018 / <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noreferrer">FrequencyWords</a>; meanings from <a href="https://kaikki.org/dictionary/French/" target="_blank" rel="noreferrer">Wiktionary via Kaikki</a>). Vocabulary data: CC BY-SA 4.0.</p>
     {:else}
       <p class="error" role="alert">The sample vocabulary could not be validated: {vocabularyResult.error.message}</p>
     {/if}

@@ -37,21 +37,23 @@ The detailed incremental sequence and coding conventions are in the [implementat
 - [x] Store progress as versioned JSON in localStorage on the phone.
 - [x] Preserve malformed or unsupported saved progress and ask before resetting it.
 - [x] Keep v1 frontend-only: bundle vocabulary data and use no backend or API.
-- [ ] Set up TypeScript, unit testing, and neverthrow.
-- [ ] Model vocabulary tiers and write unit tests for tier membership and lookup.
-- [ ] Represent irregular verb, noun, and adjective forms under lemmas and include useful forms in practice. Production prompts specify person and tense for verbs; recognition maps inflected forms back to their lemma.
+- [x] Set up TypeScript, unit testing, and neverthrow.
+- [x] Model vocabulary tiers and write unit tests for tier membership and lookup.
+- [x] Represent irregular verb, noun, and adjective forms under lemmas and include useful forms in practice. Production prompts specify person and tense for verbs; recognition maps inflected forms back to their lemma.
 
 ## Core learning loop
 
 - [x] Build a phone-first side-by-side vocabulary list with tier selection and visible translations.
-- [ ] Implement reading and writing quiz modes.
-- [ ] Track per-form attempts and mastery, summarize at the lemma level, and allow quizzes that blend frequently missed and new items.
-- [ ] Persist progress locally and handle unavailable or invalid stored data through `Result` values.
-- [ ] Add installable PWA support and verify the core flow works offline.
+- [x] Implement reading and writing quiz modes.
+- [x] Track per-form attempts and mastery, summarize at the lemma level, and allow quizzes that blend frequently missed and new items.
+- [x] Persist progress locally and handle unavailable or invalid stored data through `Result` values.
+- [x] Add installable PWA support and verify the core flow works offline.
 
 ## After checks pass
 
-- [ ] Host the checked static build and use that PWA on the phone.
+- [x] Host the checked static build at `https://stmiller.me/french/` and verify the hosted vocabulary list and quiz setup.
+
+Stage 8 quality gate: `pnpm check`, `pnpm test` (58 tests), and `pnpm build` passed. The production build rendered without horizontal overflow at a 390×844 viewport; after caching the shell and assets, it reloaded with network access disabled. The GitHub Pages workflow deploys from `main` after merge.
 
 ## Quality bar
 

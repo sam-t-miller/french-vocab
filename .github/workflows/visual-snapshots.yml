@@ -38,3 +38,23 @@ jobs:
           path: visual-snapshots/
           if-no-files-found: warn
           retention-days: 14
+
+  workflow-summary:
+    if: always()
+    needs: [capture]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize visual test result
+        env:
+          CAPTURE_RESULT: ${{ needs.capture.result }}
+        run: |
+          {
+            echo '## Visual workflow summary'
+            echo
+            echo '| Browser and screenshot tests | Result |'
+            echo '| --- | --- |'
+            echo "| Browser and screenshot tests | ${CAPTURE_RESULT} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$CAPTURE_RESULT" != success ]]; then
+            exit 1
+          fi
