@@ -46,8 +46,8 @@ Build the app in small local slices. Each phase should leave a runnable app that
 
 ## 7. Expand content and add PWA behavior
 
-- Prepare and ship the sourced, curated top 100 first, then expand the usable dataset to 250, 500, and 1,000 lemmas. Include useful irregular forms and attribution/share-alike notices as each batch is added.
-- Add installable PWA support and offline caching for the app shell and bundled learning data.
+- [x] Prepare and ship the sourced, curated top 100 first, then expand the usable dataset to 250, 500, and 1,000 lemmas. Include useful irregular forms and attribution/share-alike notices as each batch is added.
+- [x] Add installable PWA support and offline caching for the app shell and bundled learning data.
 - **Try it:** install/open on a phone, browse and quiz offline, and verify progress persists after closing and reopening.
 
 ## 8. Local quality gate, then hosting
