@@ -2,10 +2,10 @@
   import { recordAnswer } from './vocabulary/mastery';
   import { buildQuizSession, gradeAnswer, type QuizMode, type QuizQuestion } from './vocabulary/quiz';
   import { loadProgress, resetProgress, saveProgress } from './vocabulary/progress-storage';
-  import { sampleVocabulary } from './vocabulary/sample-data';
+  import { top100Vocabulary } from './vocabulary/top100-data';
   import { validateVocabulary } from './vocabulary/vocabulary';
 
-  const vocabularyResult = validateVocabulary(sampleVocabulary);
+  const vocabularyResult = validateVocabulary(top100Vocabulary);
   const tiers = [100, 250, 500, 1000] as const;
   const initialProgress = loadProgress();
   let selectedTier = $state<(typeof tiers)[number]>(100);
@@ -34,7 +34,7 @@
 
   function beginQuiz(selection: 'all' | 'missed' = 'all') {
     if (storageIssue) return;
-    const quiz = buildQuizSession(sampleVocabulary, {
+    const quiz = buildQuizSession(top100Vocabulary, {
       mode,
       tier: selectedTier,
       count: 10,
@@ -111,7 +111,7 @@
         <p class="eyebrow section-kicker">First exposure</p>
         <h2 id="browse-title">Browse words</h2>
       </div>
-      <p class="sample-note">Sample list</p>
+      <p class="sample-note">Top 100</p>
     </div>
 
     <div class="tier-picker">
@@ -127,7 +127,7 @@
     </div>
 
     {#if vocabularyResult.isOk()}
-      <p class="count" aria-live="polite"><strong>{entries.length}</strong> of {sampleVocabulary.length} sample entries in this tier</p>
+      <p class="count" aria-live="polite"><strong>{entries.length}</strong> of {top100Vocabulary.length} entries in this tier</p>
       <div class="word-list">
         <table aria-label="French and English vocabulary">
           <thead><tr class="list-head"><th scope="col">Français</th><th scope="col">English</th></tr></thead>
@@ -148,7 +148,7 @@
           </tbody>
         </table>
       </div>
-      <p class="sample-caption">Frequency positions are illustrative in this sample. The full list will use reviewed Lexique rankings.</p>
+      <p class="sample-caption">Ranked from French film and television dialogue counts. Adapted vocabulary is shared under CC BY-SA 4.0.</p>
     {:else}
       <p class="error" role="alert">The sample vocabulary could not be validated: {vocabularyResult.error.message}</p>
     {/if}

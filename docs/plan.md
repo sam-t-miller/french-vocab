@@ -31,7 +31,7 @@ The detailed incremental sequence and coding conventions are in the [implementat
 - [x] Use Wiktionary/Kaikki as source material for reviewed English glosses, writing prompts, and answer alternatives; cue irregular forms explicitly.
 - [x] Accept CC BY-SA 4.0 for adapted vocabulary data, with attribution and share-alike licensing.
 - [x] Use Lexique observed inflections plus conjugaison.app CC0 data for common irregular verb forms.
-- [ ] Document the final combined data format and source attribution.
+- [x] Document the final combined data format and source attribution.
 - [x] Choose Node 22.12 or newer and Vitest 5 for the test setup.
 - [x] Choose neverthrow for typed synchronous and asynchronous `Result` values.
 - [x] Store progress as versioned JSON in localStorage on the phone.

@@ -1,0 +1,11 @@
+{
+  "name": "French vocabulary",
+  "short_name": "French",
+  "description": "Browse and practise French vocabulary.",
+  "start_url": "/french/",
+  "scope": "/french/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "icons": [{ "src": "/french/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
